@@ -3,3 +3,57 @@
 
 ##### Lectura analógica y presentación en LCD
 ###### Descripción del Sistema
+El sistema consiste en la implementación de un circuito capaz de medir la intensidad luminosa y presentar dicho resultado en la pantalla LCD, mientras que a su vez se ejecuta el parpadeo de un led en segundo plano. Para la implementación del sistema antes mencionado se hizo uso de dos tipos de programación: una de forma secuencial haciendo uso de delays y otra por medio de máquinas de estado.
+
+###### Listado de componentes
+1. Arduino Uno
+2. LCD Keypad Shield 1602
+3. Fotorresistor
+4. Resistencia de 3.3Kohms (1) / 330ohms (1)
+5. Led rojo
+
+###### Diagrama del circuito
+
+###### Código sin máquinas de estados
+```
+#include <LiquidCrystal.h> //libreria de la LCD.
+LiquidCrystal lcd(8, 9, 4, 5, 6, 7); //pines en los que la conecté
+
+const int lectura = A1; //aquí inicio al pin A1 como pin de la lectura analógica.
+const int led = A5; //aquí inicio al pin A5 como pin del led.
+
+void setup() {
+  //Iniciando la LCD
+ lcd.begin(16, 2); //indicando el número de columnas y de filas
+ 
+ //Para fijar un texto constante.
+ lcd.setCursor (0,0); //indico en que columna y en que fila iniciar a escribir el texto de abajo
+ lcd.print("Intensidad luz:"); //texto invariante
+
+ //Poniendo como salida digital al pin del led.
+ pinMode(led,OUTPUT); //aqui hago que el pin A5 sea una salida digital.
+ 
+}
+
+void loop() {
+  //INICIA LECTURA DEL SENSOR DE LUZ.
+  int valor = analogRead(lectura);
+  int luz = map(valor, 0, 1023, 0, 100);
+
+  //INICIA IMPRESION DE LOS VALORES.
+  lcd.setCursor(0,1);
+  lcd.print(luz);
+  lcd.setCursor(3,1);
+  lcd.print("%"); 
+  
+  
+  //INICIA PARPADEO DEL LED.
+  digitalWrite(led,HIGH);
+  delay(1000);
+  digitalWrite(led,LOW);
+  delay(1000);
+}
+```
+
+###### Código con máquinas de estados
+

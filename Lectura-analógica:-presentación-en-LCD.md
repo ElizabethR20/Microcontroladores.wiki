@@ -119,9 +119,9 @@ void maquinaEstadosSensor() {
       }
       break;
     case 2:
-      lcd.setCursor(0, 1);
+      lcd.setCursor(0, 1);// Ubicar cursor columna 0, fila 1 
       lcd.print(luz);
-      lcd.setCursor(3, 1);
+      lcd.setCursor(3, 1);// Ubicar cursor en columna 3, fila 1
       lcd.print("%");
       estadoActual = 1;
       break;

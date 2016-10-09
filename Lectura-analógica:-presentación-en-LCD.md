@@ -132,7 +132,6 @@ void maquinaEstadosSensor() {
 ###### Descripción de código con máquinas de estados
 Para la elaboración de este proyecto fue necesario incluir la librería _LiquidCrystal.h_ que permite utilizar correctamente la pantalla LCD, a su vez, se declararon constantes que albergan datos que deben ser leídos o escritos para realizar un proceso determinado. Para asegurar el correcto funcionamiento sin pérdidas de información se optó por implementar máquinas de estados, por lo que ambas rutinas se ejecutan simultáneamente sin afectarse mutuamente.
 
-La máquina de estados del led funciona de la siguiente manera: 
-* Cuenta con dos estados
+El sistema va a contar con dos máquina de estados: una para controlar el parpadeo del led y otra para realizar la lectura y escritura del valor analógico en el LCD. 
 
 

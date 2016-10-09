@@ -113,17 +113,12 @@ void maquinaEstadosSensor() {
     case 1:
       valorActual = analogRead(lectura);
       if (valorActual != valorAnterior) {
-        /*Serial.print("valor leido: ");
-        Serial.print(valorActual);
-        Serial.print(" valor anterior: ");
-        Serial.println(valorAnterior);*/
         luz = map(valorActual, 0, 1023, 0, 100);
         valorAnterior = valorActual;
         estadoActual = 2;
       }
       break;
     case 2:
-      //Serial.println("imprimiendo!");
       lcd.setCursor(0, 1);
       lcd.print(luz);
       lcd.setCursor(3, 1);

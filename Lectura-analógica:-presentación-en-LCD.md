@@ -58,14 +58,14 @@ void loop() {
 ###### Código con máquinas de estados
 ```
 #include <LiquidCrystal.h>
-LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
+LiquidCrystal lcd(8, 9, 4, 5, 6, 7);//pines en los que esta conectada la pantalla
 
 const int lectura = A1;
 const int led = A5;
 
 void setup() {
-  lcd.begin(16, 2);
-  lcd.setCursor(0, 0);
+  lcd.begin(16, 2); //se indica que es una LCD de 16 columnas y 2 filas 
+  lcd.setCursor(0, 0); //Posición en la que se va a empezar a escribir
   lcd.print("Intensidad luz:");
   Serial.begin(9600);
   pinMode(led, OUTPUT);
@@ -101,7 +101,40 @@ void maquinaEstadosLED() {
       break;
   }
 }
+
+//Máquina de estados Sensor
+int estadoActual = 1; //valores 1 y 2.
+int valorAnterior = 0;
+int luz = 0;
+
+void maquinaEstadosSensor() {
+  int valorActual = 0;
+  switch (estadoActual) {
+    case 1:
+      valorActual = analogRead(lectura);
+      if (valorActual != valorAnterior) {
+        /*Serial.print("valor leido: ");
+        Serial.print(valorActual);
+        Serial.print(" valor anterior: ");
+        Serial.println(valorAnterior);*/
+        luz = map(valorActual, 0, 1023, 0, 100);
+        valorAnterior = valorActual;
+        estadoActual = 2;
+      }
+      break;
+    case 2:
+      //Serial.println("imprimiendo!");
+      lcd.setCursor(0, 1);
+      lcd.print(luz);
+      lcd.setCursor(3, 1);
+      lcd.print("%");
+      estadoActual = 1;
+      break;
+  }
+
+}
 ```
 ###### Descripción de código con máquinas de estados
+
 
 

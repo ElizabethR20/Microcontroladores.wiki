@@ -130,6 +130,6 @@ void maquinaEstadosSensor() {
 }
 ```
 ###### Descripción de código con máquinas de estados
-
+Para la utilización del LCD es necesario incluir en el código de arduino la librería _LiquidCrystal.h_. 
 
 

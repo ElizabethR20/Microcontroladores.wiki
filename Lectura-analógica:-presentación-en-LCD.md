@@ -132,6 +132,6 @@ void maquinaEstadosSensor() {
 ###### Descripción de código con máquinas de estados
 Para la elaboración de este proyecto fue necesario incluir la librería _LiquidCrystal.h_ que permite utilizar correctamente la pantalla LCD, a su vez, se declararon constantes que albergan datos que deben ser leídos o escritos para realizar un proceso determinado. Para asegurar el correcto funcionamiento sin pérdidas de información se optó por implementar máquinas de estados, por lo que ambas rutinas se ejecutan simultáneamente sin afectarse mutuamente.
 
-El sistema va a contar con dos máquina de estados: una para controlar el parpadeo del led y otra para realizar la lectura y escritura del valor analógico en el LCD. 
+El sistema va a contar con dos máquina de estados: una para controlar el parpadeo del led y otra para realizar la lectura y escritura del valor analógico en el LCD. Para la máquina de estados que controla el parpadeo del led se definió una variable encargada de contar el tiempo transcurrido entre cada cambio de estado del led, además se crearon dos estados que definen el comportamiento dadas las diversas condiciones, es decir, estado de encendido y apagado. Cuando el led se encuentra en estado de apagado se verifica si ha transcurrido el tiempo establecido de espera, mientras ese tiempo no se cumpla, el led va a permanecer apagado y el próximo estado a ejecutarse será el estado de encendido.
 
 

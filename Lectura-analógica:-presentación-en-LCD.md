@@ -130,6 +130,6 @@ void maquinaEstadosSensor() {
 }
 ```
 ###### Descripción de código con máquinas de estados
-Para la utilización del LCD es necesario incluir en el código de arduino la librería _LiquidCrystal.h_. 
+Para la elaboración de este proyecto fue necesario incluir la librería _LiquidCrystal.h_ que permite utilizar correctamente la pantalla LCD, a su vez, se declararon constantes que albergan datos que deben ser leídos o escritos para realizar un proceso determinado.
 
 

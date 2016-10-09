@@ -56,4 +56,51 @@ void loop() {
 ```
 
 ###### Código con máquinas de estados
+```
+#include <LiquidCrystal.h>
+LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
+
+const int lectura = A1;
+const int led = A5;
+
+void setup() {
+  lcd.begin(16, 2);
+  lcd.setCursor(0, 0);
+  lcd.print("Intensidad luz:");
+  Serial.begin(9600);
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  maquinaEstadosSensor();
+  maquinaEstadosLED();
+}
+
+
+//Máqina de estados del led.
+int estadoled = LOW;
+unsigned long tiempoAnterior = 0;
+const long espera = 1000;
+
+void maquinaEstadosLED() {
+  unsigned long tiempoTranscurrido = millis();
+  switch (estadoled) {
+    case LOW:
+      if (tiempoTranscurrido - tiempoAnterior >= espera) {
+        tiempoAnterior = tiempoTranscurrido;
+        estadoled = HIGH;
+        digitalWrite (led, estadoled);
+      }
+      break;
+    case HIGH:
+      if (tiempoTranscurrido - tiempoAnterior >= espera) {
+        tiempoAnterior = tiempoTranscurrido;
+        estadoled = LOW;
+        digitalWrite (led, estadoled);
+      }
+      break;
+  }
+}
+```
+
 
